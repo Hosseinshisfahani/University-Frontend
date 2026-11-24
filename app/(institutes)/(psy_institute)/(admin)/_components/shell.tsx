@@ -1,27 +1,30 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 import { HiBars3, HiXMark } from "react-icons/hi2";
 import { useAuthStore } from "@/features/auth/store";
 import { useLogout } from "@/features/auth/hooks";
 import ThemeToggle from "@/components/theme-toggle";
-import { isPsyAdmin, isPsyTherapist, portalHomeForUser } from "@/features/auth/types";
+import { isPsyTherapist, portalHomeForUser } from "@/features/auth/types";
+import { RoleGuard } from "@/features/tenancy/guards";
+import { useInstitute } from "@/features/tenancy/provider";
 
-const NAV = [
+const NAV: { href: string; label: string; module?: string }[] = [
   { href: "/admin/overview", label: "نمای کلی" },
-  { href: "/admin/schedule", label: "تقویم" },
-  { href: "/admin/leave", label: "مرخصی‌ها" },
+  { href: "/admin/schedule", label: "تقویم", module: "booking" },
+  { href: "/admin/leave", label: "مرخصی‌ها", module: "booking" },
   { href: "/admin/file-access", label: "درخواست‌های دسترسی پرونده" },
-  { href: "/admin/reviews", label: "نظرات" },
+  { href: "/admin/reviews", label: "نظرات", module: "reviews" },
   { href: "/admin/sms", label: "پیامک" },
-  { href: "/admin/appointments", label: "نوبت‌ها" },
-  { href: "/admin/workshops", label: "کارگاه‌ها" },
-  { href: "/admin/blog", label: "مقالات" },
-  { href: "/admin/news", label: "اخبار" },
-  { href: "/admin/shop", label: "فروشگاه" },
+  { href: "/admin/appointments", label: "نوبت‌ها", module: "booking" },
+  { href: "/admin/workshops", label: "کارگاه‌ها", module: "lms" },
+  { href: "/admin/blog", label: "مقالات", module: "content" },
+  { href: "/admin/forms", label: "فرم‌ها", module: "forms" },
+  { href: "/admin/news", label: "اخبار", module: "content" },
+  { href: "/admin/shop", label: "فروشگاه", module: "shop" },
   { href: "/admin/users/patients", label: "مراجعان" },
   { href: "/admin/users/therapists", label: "درمانگران" },
   { href: "/admin/finance", label: "مالی" },
@@ -29,9 +32,13 @@ const NAV = [
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const { enabledModules, isLoading } = useInstitute();
+  const items = NAV.filter(
+    (item) => !item.module || isLoading || enabledModules.includes(item.module),
+  );
   return (
     <ul className="flex flex-col gap-1">
-      {NAV.map((item) => {
+      {items.map((item) => {
         const active =
           pathname === item.href ||
           (item.href !== "/admin/overview" && pathname?.startsWith(item.href));
@@ -134,39 +141,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 }
 
 
-export function AdminGuard({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const isHydrated = useAuthStore((s) => s.isHydrated);
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+function AdminDenied() {
   const user = useAuthStore((s) => s.user);
-
-  useEffect(() => {
-    if (!isHydrated) return;
-    if (!isAuthenticated) {
-      router.replace(`/login?next=${encodeURIComponent(pathname || "/admin")}`);
-    }
-  }, [isHydrated, isAuthenticated, router, pathname]);
-
-  if (!isHydrated) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0c1214] text-white/60">
-        در حال بررسی دسترسی…
-      </div>
-    );
-  }
-
-  if (!isAuthenticated) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0c1214] text-white/60">
-        در حال بررسی دسترسی…
-      </div>
-    );
-  }
-
-  if (!isPsyAdmin(user)) {
-    const home = portalHomeForUser(user);
-    return (
+  const home = portalHomeForUser(user);
+  return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#0c1214] px-6 text-center text-white/80">
         <p className="text-lg font-medium">این بخش فقط برای مدیر کلینیک است.</p>
         <p className="max-w-md text-sm text-white/55">
@@ -186,9 +164,20 @@ export function AdminGuard({ children }: { children: React.ReactNode }) {
             ورود با حساب مدیر
           </Link>
         </div>
-      </div>
-    );
-  }
+    </div>
+  );
+}
 
-  return children;
+export function AdminGuard({ children }: { children: React.ReactNode }) {
+  return (
+    <RoleGuard
+      institute="psy"
+      roles={["admin"]}
+      loginNext="/admin"
+      pendingClassName="flex min-h-screen items-center justify-center bg-[#0c1214] text-white/60"
+      deny={<AdminDenied />}
+    >
+      {children}
+    </RoleGuard>
+  );
 }

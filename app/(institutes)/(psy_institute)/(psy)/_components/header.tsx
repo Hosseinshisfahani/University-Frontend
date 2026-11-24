@@ -9,7 +9,7 @@ import ThemeToggle from "@/components/theme-toggle";
 import AuthNavButton from "@/features/auth/components/AuthNavButton";
 import { useAuthStore } from "@/features/auth/store";
 import { isPsyPatient } from "@/features/auth/types";
-import { useCart } from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
+import { useCart } from "@/modules/shop/hooks";
 
 const NAV = [
   { href: "/psy/therapists", label: "درمانگران" },

@@ -5,8 +5,8 @@ import nextTs from "eslint-config-next/typescript";
 /**
  * Zero-Crossing zones.
  *
- * Adding an institute: call `instituteZones("<slug>", ["<public>", ...roles])`
- * in the same PR as the first page. Do not create `features/institutes/_shared`.
+ * Adding a custom institute: call `instituteZones("<slug>", ["<public>", ...roles])`
+ * in the same PR as its presentation. Shared capabilities live in `modules/`.
  */
 const zeroCrossing = {
   patterns: [
@@ -86,6 +86,9 @@ const eslintConfig = defineConfig([
       "features/think-tanks/**/*.{ts,tsx}",
       "features/auth/**/*.{ts,tsx}",
       "features/finance/**/*.{ts,tsx}",
+      "features/tenancy/**/*.{ts,tsx}",
+      "modules/**/*.{ts,tsx}",
+      "templates/**/*.{ts,tsx}",
     ],
     rules: { "no-restricted-imports": ["error", zeroCrossing] },
   },

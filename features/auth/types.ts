@@ -1,3 +1,10 @@
+export type InstituteRole = "admin" | "staff" | "member";
+
+export type Membership = {
+  institute: string;
+  roles: InstituteRole[];
+};
+
 export type User = {
   id: number;
   username: string;
@@ -8,6 +15,7 @@ export type User = {
   is_staff: boolean;
   date_joined: string;
   groups: string[];
+  memberships?: Membership[];
 };
 
 export type LoginCredentials = {
@@ -24,6 +32,7 @@ export type RegisterCredentials = {
   last_name?: string;
   phone: string;
   otp: string;
+  institute?: string;
 };
 
 export type PhonePayload = { phone: string };
@@ -47,17 +56,37 @@ export function userHasGroup(user: User | null | undefined, group: string): bool
   return Boolean(user?.groups?.includes(group));
 }
 
+const PSY_ROLE_GROUP: Record<InstituteRole, string> = {
+  admin: PSY_ADMIN_GROUP,
+  staff: PSY_THERAPIST_GROUP,
+  member: PSY_PATIENT_GROUP,
+};
+
+/** Membership is authoritative. Groups are the fallback until /auth/me/ is refreshed. */
+export function hasInstituteRole(
+  user: User | null | undefined,
+  institute: string,
+  role: InstituteRole,
+): boolean {
+  if (!user) return false;
+  if (user.memberships == null) return userHasGroup(user, PSY_ROLE_GROUP[role]);
+  return user.memberships.some(
+    (membership) =>
+      membership.institute === institute && membership.roles.includes(role),
+  );
+}
+
 export function isPsyPatient(user: User | null | undefined): boolean {
-  return userHasGroup(user, PSY_PATIENT_GROUP);
+  return hasInstituteRole(user, "psy", "member");
 }
 
 export function isPsyTherapist(user: User | null | undefined): boolean {
-  return userHasGroup(user, PSY_THERAPIST_GROUP);
+  return hasInstituteRole(user, "psy", "staff");
 }
 
-/** Matches backend IsPsyAdmin: psy_admin group or is_staff. */
+/** Psy admin membership. Platform staff is not a clinic bypass. */
 export function isPsyAdmin(user: User | null | undefined): boolean {
-  return Boolean(user?.is_staff) || userHasGroup(user, PSY_ADMIN_GROUP);
+  return hasInstituteRole(user, "psy", "admin");
 }
 
 /** Role home inside the psychology institute, or null if the user has no portal. */

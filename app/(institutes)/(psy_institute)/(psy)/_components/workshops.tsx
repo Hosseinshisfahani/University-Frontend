@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { formatIrr } from "@/features/finance/types";
 import { formatJalaliFriendlyDate, formatJalaliTime, formatJalaliTimeRange } from "@/lib/datetime/jalali";
-import { useWorkshops, psyKeys, useCompleteWorkshopSession, useConfirmWorkshopEnrollment, useEnrollWorkshop, useIssueWorkshopCertificate, useWorkshop } from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
+import { useWorkshops, useCompleteWorkshopSession, useConfirmWorkshopEnrollment, useEnrollWorkshop, useIssueWorkshopCertificate, useWorkshop } from "@/modules/lms/hooks";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
@@ -225,8 +225,7 @@ function RegisterPanel({ w }: { w: Workshop }) {
   const nextPath = `/psy/workshops/${w.slug}`;
 
   async function refreshAccess() {
-    await qc.invalidateQueries({ queryKey: psyKeys.workshop(w.slug) });
-    await qc.invalidateQueries({ queryKey: psyKeys.myWorkshopEnrollments });
+    await qc.invalidateQueries({ queryKey: ["lms"] });
   }
 
   if (w.viewer_has_access) {

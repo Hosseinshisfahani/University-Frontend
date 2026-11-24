@@ -5,13 +5,13 @@ import { FormEvent, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { formatIrr } from "@/features/finance/types";
 import { productKindLabel } from "@/app/(institutes)/(psy_institute)/_shared/helpers";
-import { useShopCategories, useShopProduct, useShopProducts } from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
+import { useShopCategories, useShopProduct, useShopProducts } from "@/modules/shop/hooks";
 import {
   useDeleteShopCategory,
   useDeleteShopProduct,
   useSaveShopCategory,
   useSaveShopProduct,
-} from "@/app/(institutes)/(psy_institute)/_shared/use-psy-admin";
+} from "@/modules/shop/hooks";
 import type { Product, ProductWrite } from "@/app/(institutes)/(psy_institute)/_shared/types";
 
 const inputClass =

@@ -8,7 +8,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import AuthNavButton, {
   AuthGuestOnly,
 } from "@/features/auth/components/AuthNavButton";
-import { useNewsSlides } from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
+import { useNewsSlides } from "@/modules/content/hooks";
 import type { NewsSlide } from "@/app/(institutes)/(psy_institute)/_shared/types";
 
 import "swiper/css";

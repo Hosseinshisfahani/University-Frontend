@@ -10,15 +10,13 @@ import {
   orderStatusLabel,
 } from "@/app/(institutes)/(psy_institute)/_shared/helpers";
 import {
-  useAdminCoupons,
   useAdminShopOrder,
   useAdminShopOrders,
-  useDeleteCoupon,
   useRefundAdminShopOrder,
-  useSaveCoupon,
   useShopStats,
   useUpdateAdminShopOrder,
-} from "@/app/(institutes)/(psy_institute)/_shared/use-psy-admin";
+} from "@/modules/shop/hooks";
+import { useAdminCoupons, useDeleteCoupon, useSaveCoupon } from "@/modules/shop/hooks";
 import type { CouponWrite } from "@/app/(institutes)/(psy_institute)/_shared/types";
 
 const inputClass =
@@ -103,7 +101,7 @@ export function ShopAdminOrdersClient() {
           <li key={order.id}>
             <Link href={`/admin/shop/orders/${order.id}`} className="flex flex-wrap justify-between gap-2 px-4 py-3 text-sm">
               <span>{order.number}</span>
-              <span>{order.patient_name}</span>
+              <span>{order.patient_name || order.customer_name}</span>
               <span>{orderStatusLabel(order.status)}</span>
               <span>{formatIrr(order.total)}</span>
               <span className="opacity-50">{formatJalaliDateTime(order.created_at)}</span>
@@ -142,7 +140,7 @@ export function ShopAdminOrderDetailClient() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{data.number}</h1>
-      <p className="text-sm">{data.patient_name} · {orderStatusLabel(data.status)} · {formatIrr(data.total)}</p>
+      <p className="text-sm">{data.patient_name || data.customer_name} · {orderStatusLabel(data.status)} · {formatIrr(data.total)}</p>
       {data.requires_shipping ? (
         <p className="text-sm">
           {data.shipping_full_name}، {data.shipping_province}، {data.shipping_city}، {data.shipping_address}

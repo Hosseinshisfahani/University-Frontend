@@ -5,6 +5,7 @@ import { FormEvent, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { formatJalaliDateTime } from "@/lib/datetime/jalali";
 import { useLedger, useVandarInitiate, useWallet } from "../hooks";
+import { safeLocalPath } from "@/features/auth/safe-next";
 import { formatIrr, formatLedgerEntryType, formatToman } from "../types";
 
 function formatAmountInput(raw: string) {
@@ -15,12 +16,9 @@ function formatAmountInput(raw: string) {
 
 export default function WalletPageClient() {
   const searchParams = useSearchParams();
-  const next = searchParams.get("next");
+  const next = safeLocalPath(searchParams.get("next"));
   const safeNext =
-    next &&
-    (next.startsWith("/psy/") || next.startsWith("/patient/"))
-      ? next
-      : null;
+    next && (next.startsWith("/psy/") || next.startsWith("/patient/")) ? next : null;
   const { data: wallet, isLoading: walletLoading } = useWallet();
   const [page, setPage] = useState(1);
   const { data: ledger, isLoading: ledgerLoading } = useLedger(page);

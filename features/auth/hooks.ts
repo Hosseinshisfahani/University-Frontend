@@ -12,6 +12,7 @@ import type {
   RegisterCredentials,
   User,
 } from "./types";
+import { safeLocalPath } from "./safe-next";
 import { canAccessPortalPath, portalHomeForUser } from "./types";
 
 export const authKeys = {
@@ -27,7 +28,8 @@ function destinationAfterAuth(user: User & { groups: string[] }): string {
     typeof window !== "undefined"
       ? new URLSearchParams(window.location.search)
       : null;
-  const next = params?.get("next");
+  const next = safeLocalPath(params?.get("next"));
+  if (next?.startsWith("/psy")) return next;
   if (
     next &&
     (next.startsWith("/admin") ||

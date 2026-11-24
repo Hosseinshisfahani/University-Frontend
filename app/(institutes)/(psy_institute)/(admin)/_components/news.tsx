@@ -9,7 +9,7 @@ import {
   useNewsSlide,
   useNewsSlides,
   useUpdateNewsSlide,
-} from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
+} from "@/modules/content/hooks";
 import type {
   NewsSlide,
   NewsSlideWrite,

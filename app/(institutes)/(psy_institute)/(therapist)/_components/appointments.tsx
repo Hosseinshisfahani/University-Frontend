@@ -12,9 +12,11 @@ import {
 import {
   useAppointment,
   useCompleteAppointment,
+  useMyAppointments,
+} from "@/modules/booking/hooks";
+import {
   useCreateSessionNote,
   useDeleteSessionNote,
-  useMyAppointments,
   useSessionNotes,
   useUpdateSessionNote,
 } from "@/app/(institutes)/(psy_institute)/_shared/use-psy";

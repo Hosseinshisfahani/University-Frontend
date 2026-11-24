@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 import { HiBars3, HiXMark } from "react-icons/hi2";
 import { useAuthStore } from "@/features/auth/store";
 import { useLogout } from "@/features/auth/hooks";
 import ThemeToggle from "@/components/theme-toggle";
-import { isPsyTherapist } from "@/features/auth/types";
+import { RoleGuard } from "@/features/tenancy/guards";
 import { useMissingReports } from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
 
 const NAV = [
@@ -148,38 +148,15 @@ export function TherapistShell({ children }: { children: React.ReactNode }) {
 
 
 export function TherapistGuard({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const isHydrated = useAuthStore((s) => s.isHydrated);
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
-  const user = useAuthStore((s) => s.user);
-
-  useEffect(() => {
-    if (!isHydrated) return;
-    if (!isAuthenticated) {
-      router.replace(`/login?next=${encodeURIComponent(pathname || "/therapist")}`);
-      return;
-    }
-    if (!isPsyTherapist(user)) {
-      router.replace("/psy");
-    }
-  }, [isHydrated, isAuthenticated, user, router, pathname]);
-
-  if (!isHydrated) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0f1413] text-white/60">
-        در حال بررسی دسترسی…
-      </div>
-    );
-  }
-
-  if (!isAuthenticated || !isPsyTherapist(user)) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0f1413] text-white/60">
-        در حال بررسی دسترسی…
-      </div>
-    );
-  }
-
-  return children;
+  return (
+    <RoleGuard
+      institute="psy"
+      roles={["staff"]}
+      loginNext="/therapist"
+      denyRedirect="/psy"
+      pendingClassName="flex min-h-screen items-center justify-center bg-[#0f1413] text-white/60"
+    >
+      {children}
+    </RoleGuard>
+  );
 }

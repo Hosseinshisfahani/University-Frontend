@@ -87,7 +87,51 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  return new NextResponse(null, { status: 404 });
+  return resolveOtherHost(request, host, pathname);
+}
+
+type ResolveAnswer =
+  | { kind: "platform" }
+  | { kind: "institute"; slug: string; frontend_mode: string }
+  | { kind: "missing" };
+
+const freshAnswers = new Map<string, { at: number; answer: ResolveAnswer }>();
+const lastGoodAnswers = new Map<string, { at: number; answer: ResolveAnswer }>();
+
+async function resolveOtherHost(request: NextRequest, host: string, pathname: string) {
+  const answer = await cachedResolve(host);
+  if (answer === "down") {
+    return new NextResponse(null, { status: 503 });
+  }
+  if (answer.kind !== "institute" || answer.frontend_mode !== "standard") {
+    return new NextResponse(null, { status: 404 });
+  }
+  const url = request.nextUrl.clone();
+  url.pathname = pathname === "/" ? `/i/${answer.slug}` : `/i/${answer.slug}${pathname}`;
+  return NextResponse.rewrite(url);
+}
+
+async function cachedResolve(host: string): Promise<ResolveAnswer | "down"> {
+  const now = Date.now();
+  const fresh = freshAnswers.get(host);
+  if (fresh && now - fresh.at < 60_000) return fresh.answer;
+  const backend = (process.env.INTERNAL_API_ORIGIN ?? "http://127.0.0.1:8000").replace(/\/$/, "");
+  try {
+    const response = await fetch(`${backend}/api/v1/tenancy/resolve/`, {
+      headers: { Host: host, Accept: "application/json" },
+      cache: "no-store",
+    });
+    const answer: ResolveAnswer = response.ok
+      ? ((await response.json()) as ResolveAnswer)
+      : { kind: "missing" };
+    freshAnswers.set(host, { at: now, answer });
+    if (answer.kind !== "missing") lastGoodAnswers.set(host, { at: now, answer });
+    return answer;
+  } catch {
+    const stale = lastGoodAnswers.get(host);
+    if (stale && now - stale.at < 10 * 60_000) return stale.answer;
+    return "down";
+  }
 }
 
 export const config = {

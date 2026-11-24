@@ -82,6 +82,7 @@ export default function RegisterForm() {
         email: email || undefined,
         phone,
         otp,
+        institute: "psy",
       });
     } catch (err) {
       parseRegisterError(err, "اطلاعات ثبت نام نامعتبر است.");

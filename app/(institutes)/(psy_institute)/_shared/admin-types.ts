@@ -35,7 +35,6 @@ export type AdminPatientSummary = {
   appointments_count: number;
   last_appointment_at: string | null;
   last_appointment_status: string | null;
-  wallet_balance: string;
 };
 
 export type AdminPatientDetail = AdminPatientSummary & {
@@ -80,7 +79,6 @@ export type FinanceLedgerRow = {
   wallet_id: number;
   direction: string;
   amount: string;
-  balance_after: string;
   entry_type: string;
   reference: string;
   description: string;

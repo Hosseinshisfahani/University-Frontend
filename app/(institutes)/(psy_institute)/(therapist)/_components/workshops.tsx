@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { formatJalaliFriendlyDate, formatJalaliTime } from "@/lib/datetime/jalali";
-import { useTherapistWorkshops, useWorkshop, useWorkshopRoster } from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
+import { useTherapistWorkshops, useWorkshop, useWorkshopRoster } from "@/modules/lms/hooks";
 import { useParams } from "next/navigation";
 
 function faCount(n: number) {

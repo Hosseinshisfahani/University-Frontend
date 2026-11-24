@@ -18,10 +18,9 @@ import {
   useCancelAppointment,
   useConfirmAppointmentPayment,
   useMyAppointments,
-  useSubmitAppointmentReview,
   useTherapistSlots,
-  useTherapists,
-} from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
+} from "@/modules/booking/hooks";
+import { useSubmitAppointmentReview, useTherapists } from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
 import type { Appointment, AppointmentSlot, Therapist } from "@/app/(institutes)/(psy_institute)/_shared/types";
 import {
   appointmentStatusLabel as statusLabel,

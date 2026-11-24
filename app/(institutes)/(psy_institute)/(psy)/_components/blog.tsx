@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useBlogPosts, useBlogPost } from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
+import { useBlogPosts, useBlogPost } from "@/modules/content/hooks";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import ReactMarkdown from "react-markdown";

@@ -15,7 +15,7 @@ import {
   useShopCategories,
   useShopProduct,
   useShopProducts,
-} from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
+} from "@/modules/shop/hooks";
 
 function errorDetail(err: unknown): string {
   if (err instanceof ApiError && err.body && typeof err.body === "object") {

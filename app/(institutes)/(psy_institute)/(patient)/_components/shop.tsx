@@ -23,8 +23,8 @@ import {
   useRemoveCoupon,
   useStartGatewayPayment,
   useUpdateCartItem,
-} from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
-import type { ShippingAddress, ShopOrder } from "@/app/(institutes)/(psy_institute)/_shared/types";
+} from "@/modules/shop/hooks";
+import type { ShippingAddress, ShopOrder } from "@/modules/shop/types";
 
 const PAID = new Set(["paid", "processing", "shipped", "delivered"]);
 
@@ -348,7 +348,7 @@ export function PatientOrderDetailClient() {
             <span>{formatIrr(item.line_total)}</span>
             {item.kind === "digital" && item.has_digital_file && PAID.has(data.status) ? (
               <a
-                href={`/api/v1/psy/shop/products/${item.product_slug}/download/`}
+                href={`/api/v1/institutes/psy/shop/products/${item.product_slug}/download/`}
                 className="text-primary underline"
               >
                 دانلود

@@ -1,0 +1,14 @@
+---
+description: Institute Zero-Crossing and fat-file frontend architecture
+alwaysApply: true
+---
+
+# Institute isolation
+
+University landing `app/(public)` must never import `app/(institutes)` or `features/institutes`. Institutes must never import each other. Portals inside one institute may import that institute `_shared/` only.
+
+Kernel allowlist: `@/lib/*`, `@/components/*`, `@/features/auth`, `@/features/finance`, `@/features/tenancy`, `@/modules/*`.
+
+Shared capabilities live in `modules/`. Tenancy context lives in `features/tenancy`. Neither may import an institute. Keep institute-specific UI as flat fat files in `_components/` (no `hooks/`, `ui/`, `views/` folders). Route `page.tsx` files stay thin composers.
+
+See `AGENTS.md`. The architecture source of truth is the backend repository's `ARCHITECTURE.md`.

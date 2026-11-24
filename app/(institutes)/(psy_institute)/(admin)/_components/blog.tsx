@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useParams } from "next/navigation";
 import { formatJalaliFriendlyDate } from "@/lib/datetime/jalali";
-import { useBlogPosts, useDeleteBlogPost, useBlogPost, useCreateBlogPost, useUpdateBlogPost } from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
+import { useBlogPosts, useDeleteBlogPost, useBlogPost, useCreateBlogPost, useUpdateBlogPost } from "@/modules/content/hooks";
 import { useState, FormEvent } from "react";
 import type { BlogPost, BlogPostWrite } from "@/app/(institutes)/(psy_institute)/_shared/types";
 

@@ -7,13 +7,14 @@ import {
   formatJalaliTime,
   formatJalaliTimeRange,
 } from "@/lib/datetime/jalali";
-import { useWorkshops, useCancelWorkshopEnrollment, useCreateWorkshop, useDeleteWorkshop, useUpdateWorkshop, useWorkshop, useWorkshopRoster, useWorkshopResourcesAdmin, useWorkshopSessionsAdmin } from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
+import { useWorkshops, useCancelWorkshopEnrollment, useCreateWorkshop, useDeleteWorkshop, useUpdateWorkshop, useWorkshop, useWorkshopRoster, useWorkshopResourcesAdmin, useWorkshopSessionsAdmin } from "@/modules/lms/hooks";
 import { useParams, useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { useAdminTherapists } from "@/app/(institutes)/(psy_institute)/_shared/use-psy-admin";
 import type { Workshop, WorkshopWrite, WorkshopResourceWrite, WorkshopSessionWrite } from "@/app/(institutes)/(psy_institute)/_shared/types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { psyApi } from "@/app/(institutes)/(psy_institute)/_shared/api";
+import { useInstitute } from "@/features/tenancy/provider";
+import { lmsApi } from "@/modules/lms/api";
 import JalaliDateTimePicker from "@/app/(institutes)/(psy_institute)/_shared/jalali-datetime-picker";
 
 /** Admin sees all workshops (including drafts) via unauthenticated? No — admin cookie. */
@@ -468,31 +469,30 @@ export function WorkshopEditorClient({ mode }: { mode: "new" | "edit" }) {
 
 export function WorkshopCurriculumAdminClient({ slug }: { slug: string }) {
   const qc = useQueryClient();
+  const { slug: institute } = useInstitute();
   const { data: sessions, isLoading: sLoading } = useWorkshopSessionsAdmin(slug);
   const { data: resources, isLoading: rLoading } = useWorkshopResourcesAdmin(slug);
 
   const invalidate = () => {
-    qc.invalidateQueries({ queryKey: ["psy", "workshops", slug, "sessions-admin"] });
-    qc.invalidateQueries({ queryKey: ["psy", "workshops", slug, "resources-admin"] });
-    qc.invalidateQueries({ queryKey: ["psy", "workshops", slug] });
+    qc.invalidateQueries({ queryKey: ["lms", institute] });
   };
 
   const createSession = useMutation({
     mutationFn: (data: WorkshopSessionWrite) =>
-      psyApi.createWorkshopSession(slug, data),
+      lmsApi.createSession(institute, slug, data),
     onSuccess: invalidate,
   });
   const deleteSession = useMutation({
-    mutationFn: (id: number) => psyApi.deleteWorkshopSession(slug, id),
+    mutationFn: (id: number) => lmsApi.deleteSession(institute, slug, id),
     onSuccess: invalidate,
   });
   const createResource = useMutation({
     mutationFn: (data: WorkshopResourceWrite) =>
-      psyApi.createWorkshopResource(slug, data),
+      lmsApi.createResource(institute, slug, data),
     onSuccess: invalidate,
   });
   const deleteResource = useMutation({
-    mutationFn: (id: number) => psyApi.deleteWorkshopResource(slug, id),
+    mutationFn: (id: number) => lmsApi.deleteResource(institute, slug, id),
     onSuccess: invalidate,
   });
 

@@ -6,7 +6,7 @@ import { Suspense, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { financeKeys, usePayment, useWallet } from "@/features/finance/hooks";
 import { formatIrr } from "@/features/finance/types";
-import { useOrder, usePayOrder } from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
+import { useOrder, usePayOrder } from "@/modules/shop/hooks";
 import { orderStatusLabel } from "@/app/(institutes)/(psy_institute)/_shared/helpers";
 
 function SuccessInner() {
@@ -14,12 +14,15 @@ function SuccessInner() {
   const paymentId = params.get("payment_id");
   const payment = usePayment(paymentId ? Number(paymentId) : null);
   const purpose = payment.data?.purpose ?? "";
-  const orderId = purpose.startsWith("psy.order:")
-    ? Number(purpose.slice("psy.order:".length))
-    : 0;
+  const orderPrefix = purpose.startsWith("shop.order:")
+    ? "shop.order:"
+    : purpose.startsWith("psy.order:")
+      ? "psy.order:"
+      : "";
+  const orderId = orderPrefix ? Number(purpose.slice(orderPrefix.length)) : 0;
   const order = useOrder(Number.isFinite(orderId) ? orderId : 0);
   const pay = usePayOrder();
-  const isShop = params.get("source") === "shop" || purpose.startsWith("psy.order:");
+  const isShop = params.get("source") === "shop" || Boolean(orderPrefix);
   const next = params.get("next");
   const safeNext =
     next &&

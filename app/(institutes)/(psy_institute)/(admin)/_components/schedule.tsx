@@ -10,10 +10,7 @@ import {
   formatJalaliTime,
   toApiDate,
 } from "@/lib/datetime/jalali";
-import {
-  useCreateSessionType,
-  useSessionTypes,
-} from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
+import { useCreateSessionType, useSessionTypes } from "@/modules/booking/hooks";
 import {
   useAdminTherapistAvailability,
   useAdminTherapistExceptions,

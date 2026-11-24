@@ -23,7 +23,7 @@ import {
   useAdminSetMeetingLink,
 } from "@/app/(institutes)/(psy_institute)/_shared/use-psy-admin";
 import { useParams, useRouter } from "next/navigation";
-import { useAppointment, useCompleteAppointment, useTherapistSlots } from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
+import { useAppointment, useCompleteAppointment, useTherapistSlots } from "@/modules/booking/hooks";
 import { appointmentStatusLabel as statusLabel, canCompleteAppointment, isOpenAppointmentStatus, refundPolicyLabel, sessionModalityLabel } from "@/app/(institutes)/(psy_institute)/_shared/helpers";
 import type { AdminBookPayment } from "@/app/(institutes)/(psy_institute)/_shared/types";
 

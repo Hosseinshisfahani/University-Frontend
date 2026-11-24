@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { formatIrr } from "@/features/finance/types";
 import { formatJalaliFriendlyDate, formatJalaliTime } from "@/lib/datetime/jalali";
-import { useCancelWorkshopEnrollment, useMyWorkshopEnrollments, useWorkshop } from "@/app/(institutes)/(psy_institute)/_shared/use-psy";
+import { useCancelWorkshopEnrollment, useMyWorkshopEnrollments, useWorkshop } from "@/modules/lms/hooks";
 import { workshopEnrollmentStatusLabel as statusLabel } from "@/app/(institutes)/(psy_institute)/_shared/helpers";
 import { useParams } from "next/navigation";
 
@@ -70,7 +70,7 @@ export function PatientWorkshopsClient() {
                   onClick={() => {
                     const reason = window.prompt("دلیل لغو (اختیاری):", "") ?? "";
                     cancel.mutate({
-                      slug: e.workshop_slug,
+                      slug: e.workshop_slug || e.course_slug,
                       enrollmentId: e.id,
                       reason,
                     });

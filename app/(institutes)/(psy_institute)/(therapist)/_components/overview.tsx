@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useMyAppointments } from "@/modules/booking/hooks";
 import {
-  useMyAppointments,
   useMyLeaveRequests,
   useRoutedPsychometricResponses,
 } from "@/app/(institutes)/(psy_institute)/_shared/use-psy";

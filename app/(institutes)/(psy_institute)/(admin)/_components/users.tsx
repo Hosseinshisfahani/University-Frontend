@@ -74,9 +74,6 @@ export function PatientsDirectoryClient() {
                   <span className="rounded-md bg-[#0f1a1c]/6 px-2 py-1 text-xs font-medium opacity-80 dark:bg-white/8">
                     {p.appointments_count} نوبت
                   </span>
-                  <span className="rounded-md bg-[#0f1a1c]/6 px-2 py-1 text-xs font-medium opacity-80 dark:bg-white/8">
-                    کیف پول {formatIrr(p.wallet_balance)}
-                  </span>
                   {p.last_appointment_at ? (
                     <span className="text-xs opacity-55">
                       آخرین نوبت {formatJalaliFriendlyDate(p.last_appointment_at)}
@@ -150,10 +147,6 @@ export function PatientSummaryClient() {
         <div>
           <dt className="opacity-50">کد ملی</dt>
           <dd>{p.national_id || "—"}</dd>
-        </div>
-        <div>
-          <dt className="opacity-50">موجودی کیف پول</dt>
-          <dd>{formatIrr(p.wallet_balance)}</dd>
         </div>
         <div>
           <dt className="opacity-50">تعداد نوبت</dt>

@@ -15,7 +15,34 @@ app/
     (admin)/                        → admin portal (auth + psy_admin)
 ```
 
-UI for each portal lives in that portal’s `_components/` as fat files. `page.tsx` files are thin composers. Portals import `_shared/` only — not another portal’s `_components/`. See `ARCHITECTURE.md` §2.
+UI for each portal lives in that portal’s `_components/` as fat files. `page.tsx` files are thin composers. Portals import `_shared/` and the shared modules (`@/modules/content`, `@/modules/forms`, `@/modules/shop`, `@/modules/lms`, `@/modules/booking`). They do not import another portal’s `_components/`. See `ARCHITECTURE.md` §2.
+
+Shared module APIs are scoped by institute slug:
+
+- `/api/v1/institutes/<slug>/content/`
+- `/api/v1/institutes/<slug>/forms/` and `/responses/`
+- `/api/v1/institutes/<slug>/shop/` and `/shop/admin/` for orders, refunds, and stats
+- `/api/v1/institutes/<slug>/lms/courses/`
+- `/api/v1/institutes/<slug>/booking/appointments/`
+
+`/api/v1/psy/` remains the compatibility surface for the current psychology portals, including clinical notes, tickets, and the old booking and review payloads. Legacy `psy_*` groups are still written beside memberships for that compatibility release.
+
+Booking and reviews for a standard institute:
+
+- `/api/v1/institutes/<slug>/booking/` — providers, service-types, slots, availability, leave-requests, appointments
+- `/api/v1/institutes/<slug>/reviews/` — public list (`?target=provider&target_id=`) and `moderation/`
+
+Standard template URLs, under `/i/<slug>` (a custom domain rewrites onto the same page):
+
+| URL | Screen |
+|---|---|
+| `/blog`, `/blog/[slug]` | content |
+| `/shop`, `/shop/[slug]`, `/cart`, `/orders` | shop |
+| `/courses`, `/courses/[slug]`, `/my-courses` | lms |
+| `/forms`, `/forms/[slug]` | forms |
+| `/book`, `/book/[providerId]`, `/appointments` | booking |
+| `/provider/agenda`, `/provider/leave`, `/provider/reviews` | booking, staff |
+| `/admin/content`, `/admin/shop`, `/admin/lms`, `/admin/forms`, `/admin/booking`, `/admin/reviews` | admin |
 
 Next also rewrites `/api/*` to Django (`next.config.ts`). `/authentication` redirects to `/login`.
 

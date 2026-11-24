@@ -12,8 +12,6 @@ import type {
   TherapistSessionOffer,
   FileAccessRequest,
   MissingReportsPayload,
-  ShopOrder,
-  ShopStats,
 } from "./types";
 import type {
   AdminOverview,
@@ -321,48 +319,25 @@ export const adminApi = {
     role?: string;
     q?: string;
   }): Promise<{ results: SmsRecipient[] }> {
-    return apiClient.get(`/notifications/admin/recipients/${qs(params ?? {})}`);
+    return apiClient.get(
+      `/notifications/admin/recipients/${qs({ ...(params ?? {}), institute: "psy" })}`,
+    );
   },
 
   sendSms(payload: {
     user_ids: number[];
     message: string;
   }): Promise<SmsSendResult> {
-    return apiClient.post("/notifications/admin/send/", payload);
+    return apiClient.post("/notifications/admin/send/", { ...payload, institute: "psy" });
   },
 
   smsMessages(params?: {
     page?: number;
     page_size?: number;
   }): Promise<Paginated<SmsMessageRow>> {
-    return apiClient.get(`/notifications/admin/messages/${qs(params ?? {})}`);
+    return apiClient.get(
+      `/notifications/admin/messages/${qs({ ...(params ?? {}), institute: "psy" })}`,
+    );
   },
 
-  shopOrders(params?: {
-    status?: string;
-    q?: string;
-    page?: number;
-    page_size?: number;
-  }): Promise<Paginated<ShopOrder>> {
-    return apiClient.get(`/psy/admin/shop/orders/${qs(params ?? {})}`);
-  },
-
-  shopOrder(id: number): Promise<ShopOrder> {
-    return apiClient.get(`/psy/admin/shop/orders/${id}/`);
-  },
-
-  updateShopOrder(
-    id: number,
-    data: { status?: string; tracking_code?: string; admin_note?: string },
-  ): Promise<ShopOrder> {
-    return apiClient.patch(`/psy/admin/shop/orders/${id}/`, data);
-  },
-
-  refundShopOrder(id: number, reason = ""): Promise<ShopOrder> {
-    return apiClient.post(`/psy/admin/shop/orders/${id}/refund/`, { reason });
-  },
-
-  shopStats(): Promise<ShopStats> {
-    return apiClient.get("/psy/admin/shop/stats/");
-  },
 };
