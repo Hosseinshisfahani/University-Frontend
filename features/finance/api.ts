@@ -16,7 +16,7 @@ export const financeApi = {
     return apiClient.post("/finance/vandar/initiate/", { amount, purpose });
   },
 
-  payment(id: number): Promise<FinancePayment> {
+  payment(id: string): Promise<FinancePayment> {
     return apiClient.get(`/finance/payments/${id}/`);
   },
 };

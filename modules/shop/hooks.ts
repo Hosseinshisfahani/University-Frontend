@@ -133,8 +133,7 @@ export function usePayOrder() {
   const { slug } = useInstitute();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (vars: { id: number; idempotencyKey: string }) =>
-      shopApi.pay(slug, vars.id, vars.idempotencyKey),
+    mutationFn: (id: number) => shopApi.pay(slug, id),
     onSuccess: (order) => {
       qc.invalidateQueries({ queryKey: key(slug, "orders") });
       qc.invalidateQueries({ queryKey: key(slug, "order", order.id) });

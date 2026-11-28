@@ -7,6 +7,7 @@ import { formatJalaliDateTime } from "@/lib/datetime/jalali";
 import { useLedger, useVandarInitiate, useWallet } from "../hooks";
 import { safeLocalPath } from "@/features/auth/safe-next";
 import { formatIrr, formatLedgerEntryType, formatToman } from "../types";
+import PaymentReturn from "./PaymentReturn";
 
 function formatAmountInput(raw: string) {
   const digits = raw.replace(/[^\d]/g, "");
@@ -16,9 +17,7 @@ function formatAmountInput(raw: string) {
 
 export default function WalletPageClient() {
   const searchParams = useSearchParams();
-  const next = safeLocalPath(searchParams.get("next"));
-  const safeNext =
-    next && (next.startsWith("/psy/") || next.startsWith("/patient/")) ? next : null;
+  const safeNext = safeLocalPath(searchParams.get("next"));
   const { data: wallet, isLoading: walletLoading } = useWallet();
   const [page, setPage] = useState(1);
   const { data: ledger, isLoading: ledgerLoading } = useLedger(page);
@@ -60,6 +59,8 @@ export default function WalletPageClient() {
           </p>
         ) : null}
       </div>
+
+      <PaymentReturn />
 
       <div className="rounded-2xl border border-primary/20 bg-white/70 p-6 dark:bg-[#121212]/80">
         {walletLoading ? (

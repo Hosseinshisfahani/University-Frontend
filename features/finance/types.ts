@@ -50,8 +50,11 @@ export type VandarInitiateResponse = {
 
 export type FinancePayment = {
   id: number;
+  public_id: string;
+  kind: "topup" | "checkout" | string;
   amount: string;
   status: string;
+  fulfillment_status: "none" | "fulfilled" | "refunded_to_wallet" | string;
   provider: string;
   provider_ref: string;
   purpose: string;

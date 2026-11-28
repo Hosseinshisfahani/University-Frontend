@@ -71,12 +71,23 @@ export function useConfirmWorkshopEnrollment() {
   const { slug } = useInstitute();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (vars: { slug: string; enrollmentId: number; paymentRef: string; idempotencyKey: string }) =>
-      lmsApi.confirm(slug, vars.slug, vars.enrollmentId, vars.paymentRef, vars.idempotencyKey),
+    mutationFn: (vars: { slug: string; enrollmentId: number; paymentRef: string }) =>
+      lmsApi.confirm(slug, vars.slug, vars.enrollmentId, vars.paymentRef),
     onSuccess: (_data, vars) => {
       qc.invalidateQueries({ queryKey: key(slug, "course", vars.slug) });
       qc.invalidateQueries({ queryKey: key(slug, "enrollments") });
       qc.invalidateQueries({ queryKey: financeKeys.wallet });
+    },
+  });
+}
+
+export function usePayCourseGateway() {
+  const { slug } = useInstitute();
+  return useMutation({
+    mutationFn: (vars: { slug: string; enrollmentId: number }) =>
+      lmsApi.gateway(slug, vars.slug, vars.enrollmentId),
+    onSuccess: (data) => {
+      window.location.href = data.redirect_url;
     },
   });
 }

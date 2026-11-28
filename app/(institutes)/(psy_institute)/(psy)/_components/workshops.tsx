@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { formatIrr } from "@/features/finance/types";
 import { formatJalaliFriendlyDate, formatJalaliTime, formatJalaliTimeRange } from "@/lib/datetime/jalali";
-import { useWorkshops, useCompleteWorkshopSession, useConfirmWorkshopEnrollment, useEnrollWorkshop, useIssueWorkshopCertificate, useWorkshop } from "@/modules/lms/hooks";
+import { useWorkshops, useCompleteWorkshopSession, useConfirmWorkshopEnrollment, useEnrollWorkshop, useIssueWorkshopCertificate, usePayCourseGateway, useWorkshop } from "@/modules/lms/hooks";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
@@ -217,6 +217,7 @@ function RegisterPanel({ w }: { w: Workshop }) {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const enroll = useEnrollWorkshop();
   const confirm = useConfirmWorkshopEnrollment();
+  const gateway = usePayCourseGateway();
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pendingId, setPendingId] = useState<number | null>(null);
@@ -266,7 +267,6 @@ function RegisterPanel({ w }: { w: Workshop }) {
         slug: w.slug,
         enrollmentId: enrollment.id,
         paymentRef: "wallet",
-        idempotencyKey: `ws-confirm:${enrollment.id}`,
       });
       setMessage("پرداخت و ثبت‌نام انجام شد.");
       await refreshAccess();
@@ -277,6 +277,21 @@ function RegisterPanel({ w }: { w: Workshop }) {
         setError("قبلاً در این کارگاه ثبت‌نام کرده‌اید.");
       else if (body.code === "workshop_full") setError("ظرفیت کارگاه تکمیل است.");
       else setError(body.detail || "ثبت‌نام ناموفق بود.");
+    }
+  }
+
+  async function onPayByCard() {
+    setError(null);
+    if (!isAuthenticated) {
+      router.push(`/login?next=${encodeURIComponent(nextPath)}`);
+      return;
+    }
+    try {
+      const enrollmentId = pendingId ?? (await enroll.mutateAsync(w.slug)).id;
+      setPendingId(enrollmentId);
+      await gateway.mutateAsync({ slug: w.slug, enrollmentId });
+    } catch {
+      setError("شروع پرداخت با کارت ناموفق بود.");
     }
   }
 
@@ -312,8 +327,18 @@ function RegisterPanel({ w }: { w: Workshop }) {
             onClick={() => void onRegister()}
             className="w-full rounded-xl bg-[var(--psy-sage)] px-5 py-3 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-50"
           >
-            ثبت‌نام در کارگاه
+            ثبت‌نام از کیف پول
           </button>
+          {price > 0 ? (
+            <button
+              type="button"
+              disabled={enroll.isPending || gateway.isPending}
+              onClick={() => void onPayByCard()}
+              className="w-full rounded-xl border border-[var(--psy-line)] px-5 py-3 text-sm font-medium text-[var(--psy-ink)] disabled:opacity-50"
+            >
+              پرداخت با کارت
+            </button>
+          ) : null}
           {error?.includes("موجودی") || pendingId ? (
             <Link
               href={`/patient/wallet?next=${encodeURIComponent(nextPath)}`}

@@ -54,11 +54,13 @@ export const bookingApi = {
       ...extra,
     });
   },
-  confirm(institute: string, id: number, paymentRef: string, idempotencyKey: string): Promise<Appointment> {
+  confirm(institute: string, id: number, paymentRef: string): Promise<Appointment> {
     return apiClient.post(`${root(institute)}/appointments/${id}/confirm_payment/`, {
       payment_ref: paymentRef,
-      idempotency_key: idempotencyKey,
     });
+  },
+  gateway(institute: string, id: number): Promise<{ redirect_url: string; payment_id: string; sandbox: boolean }> {
+    return apiClient.post(`${root(institute)}/appointments/${id}/pay_gateway/`, {});
   },
   cancel(institute: string, id: number, reason = ""): Promise<Appointment> {
     return apiClient.post(`${root(institute)}/appointments/${id}/cancel/`, { reason });

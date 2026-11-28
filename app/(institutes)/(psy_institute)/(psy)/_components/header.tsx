@@ -35,7 +35,7 @@ export default function PsyHeader() {
           href="/psy"
           className="title text-lg font-bold tracking-tight text-[var(--psy-ink)] sm:text-xl"
         >
-          مرکز مشاوره آیه
+          مرکز مشاوره شناخت
         </Link>
 
         <ul className="hidden items-center gap-8 text-sm font-medium text-[var(--psy-muted)] md:flex">

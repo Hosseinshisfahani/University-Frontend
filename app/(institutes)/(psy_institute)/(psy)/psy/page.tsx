@@ -8,9 +8,9 @@ import {
 } from "@/app/(institutes)/(psy_institute)/(psy)/_components/landing";
 
 export const metadata = {
-  title: "مرکز مشاوره آیه",
+  title: "مرکز مشاوره شناخت",
   description:
-    "آیه؛ نشانیِ یک حالِ خوب — مشاوره، نوبت‌دهی، آزمون‌های روان‌سنجی و پورتال مراجعان.",
+    "شناخت؛ از کشف درون تا روشنای روان — مشاوره، نوبت‌دهی، آزمون‌های روان‌سنجی و پورتال مراجعان.",
 };
 
 export default function PsyLandingPage() {

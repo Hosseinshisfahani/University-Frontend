@@ -111,10 +111,10 @@ export function MyOrders() {
             {order.number} · {order.status} · {order.total}
             {order.status === "pending_payment" ? (
               <>
-                <button className="mr-3 underline" type="button" onClick={() => pay.mutate({ id: order.id, idempotencyKey: `order-pay:${order.id}` })}>
+                <button className="mr-3 underline" type="button" onClick={() => pay.mutate(order.id)}>
                   پرداخت از کیف پول
                 </button>
-                <button className="underline" type="button" onClick={() => gateway.mutate(order.id)}>پرداخت آنلاین</button>
+                <button className="underline" type="button" onClick={() => gateway.mutate(order.id)}>پرداخت با کارت</button>
               </>
             ) : null}
           </li>

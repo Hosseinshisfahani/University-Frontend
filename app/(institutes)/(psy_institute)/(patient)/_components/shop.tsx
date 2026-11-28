@@ -5,7 +5,6 @@ import { FormEvent, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ApiError } from "@/lib/api/client";
 import { formatJalaliDateTime } from "@/lib/datetime/jalali";
-import { useWallet } from "@/features/finance/hooks";
 import { formatIrr } from "@/features/finance/types";
 import {
   orderStatusLabel,
@@ -79,10 +78,7 @@ export function PatientCartClient() {
       const order = await checkout.mutateAsync(data.requires_shipping ? shipping : {});
       if (order.status !== "paid" && Number(order.total) > 0 && balance >= Number(order.total)) {
         try {
-          await pay.mutateAsync({
-            id: order.id,
-            idempotencyKey: `order-pay:${order.id}`,
-          });
+          await pay.mutateAsync(order.id);
         } catch {
           router.push(`/patient/shop/orders/${order.id}`);
           return;
@@ -292,7 +288,6 @@ export function PatientOrderDetailClient() {
   const params = useParams<{ id: string }>();
   const id = Number(params.id);
   const order = useOrder(Number.isFinite(id) ? id : 0);
-  const wallet = useWallet();
   const pay = usePayOrder();
   const gateway = useStartGatewayPayment();
   const cancel = useCancelOrder();
@@ -303,7 +298,7 @@ export function PatientOrderDetailClient() {
     if (!data) return;
     setError(null);
     try {
-      await pay.mutateAsync({ id: data.id, idempotencyKey: `order-pay:${data.id}` });
+      await pay.mutateAsync(data.id);
     } catch (err) {
       setError(errorDetail(err));
     }
@@ -312,8 +307,6 @@ export function PatientOrderDetailClient() {
   if (order.isLoading) return <p className="text-foreground/60">در حال بارگذاری…</p>;
   if (!data) return <p className="text-red-600">سفارش پیدا نشد.</p>;
 
-  const balance = Number(wallet.data?.balance ?? 0);
-  const total = Number(data.total);
   const canPatientCancel =
     data.status === "pending_payment" ||
     (data.status === "paid" && data.requires_shipping && !data.shipped_at);
@@ -368,16 +361,14 @@ export function PatientOrderDetailClient() {
           >
             پرداخت از کیف پول
           </button>
-          {balance < total ? (
-            <button
-              type="button"
-              onClick={() => gateway.mutate(data.id)}
-              disabled={gateway.isPending}
-              className="rounded-lg border px-4 py-2.5 text-sm disabled:opacity-60"
-            >
-              پرداخت مابه‌التفاوت با وندار
-            </button>
-          ) : null}
+          <button
+            type="button"
+            onClick={() => gateway.mutate(data.id)}
+            disabled={gateway.isPending}
+            className="rounded-lg border px-4 py-2.5 text-sm disabled:opacity-60"
+          >
+            پرداخت با کارت
+          </button>
           <Link href="/patient/wallet" className="self-center text-sm underline">
             شارژ کیف پول
           </Link>

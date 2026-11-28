@@ -40,7 +40,7 @@ export default function PsyFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
         <div className="space-y-4 lg:col-span-4">
           <p className="title text-lg font-bold text-[var(--psy-ink)]">
-            مرکز مشاوره آیه
+            مرکز مشاوره شناخت
           </p>
           <p className="text-sm font-medium text-[var(--psy-persian-blue)]">
             مرکز مشاوره دانشگاه معارف قرآن و عترت
@@ -154,7 +154,7 @@ export default function PsyFooter() {
           </ul>
           <div className="overflow-hidden rounded-2xl border border-[var(--psy-line)] shadow-sm">
             <iframe
-              title="موقعیت مرکز مشاوره آیه روی نقشه"
+              title="موقعیت مرکز مشاوره شناخت روی نقشه"
               src={MAP_EMBED}
               className="h-44 w-full border-0"
               loading="lazy"

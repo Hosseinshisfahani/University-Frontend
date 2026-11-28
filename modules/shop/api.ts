@@ -106,10 +106,8 @@ export const shopApi = {
   checkout(institute: string, data: Partial<ShippingAddress>): Promise<ShopOrder> {
     return apiClient.post(`${root(institute)}/orders/`, data);
   },
-  pay(institute: string, id: number, idempotencyKey: string): Promise<ShopOrder> {
-    return apiClient.post(`${root(institute)}/orders/${id}/pay/`, {
-      idempotency_key: idempotencyKey,
-    });
+  pay(institute: string, id: number): Promise<ShopOrder> {
+    return apiClient.post(`${root(institute)}/orders/${id}/pay/`, {});
   },
   gateway(institute: string, id: number): Promise<ShopGatewayStart> {
     return apiClient.post(`${root(institute)}/orders/${id}/gateway/`, {});

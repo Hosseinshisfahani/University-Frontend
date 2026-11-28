@@ -218,7 +218,7 @@ export function PsyTherapists({ service }: { service?: string }) {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold text-[var(--psy-persian-blue)]">
-                درمانگران آیه
+                درمانگران شناخت
               </p>
               <h1 className="title mt-3 text-3xl font-bold tracking-tight text-[var(--psy-ink)] sm:text-5xl">
                 {serviceFilter

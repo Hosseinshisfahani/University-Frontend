@@ -30,12 +30,17 @@ export const lmsApi = {
     slug: string,
     enrollmentId: number,
     paymentRef: string,
-    idempotencyKey: string,
   ): Promise<Enrollment> {
     return apiClient.post(`${root(institute)}/courses/${slug}/enrollments/${enrollmentId}/confirm/`, {
       payment_ref: paymentRef,
-      idempotency_key: idempotencyKey,
     });
+  },
+  gateway(
+    institute: string,
+    slug: string,
+    enrollmentId: number,
+  ): Promise<{ redirect_url: string; payment_id: string; sandbox: boolean }> {
+    return apiClient.post(`${root(institute)}/courses/${slug}/enrollments/${enrollmentId}/gateway/`, {});
   },
   cancel(institute: string, slug: string, enrollmentId: number, reason = ""): Promise<Enrollment> {
     return apiClient.post(`${root(institute)}/courses/${slug}/enrollments/${enrollmentId}/cancel/`, { reason });

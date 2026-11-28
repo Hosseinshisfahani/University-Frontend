@@ -33,10 +33,17 @@ export function useVandarInitiate() {
   });
 }
 
-export function usePayment(id: number | null) {
+export function usePayment(id: string | null) {
   return useQuery({
     queryKey: ["finance", "payment", id],
-    queryFn: () => financeApi.payment(id as number),
-    enabled: id != null && id > 0,
+    queryFn: () => financeApi.payment(id as string),
+    enabled: Boolean(id),
+    refetchInterval: (query) => {
+      const current = query.state.data?.status;
+      if (!current || current === "created" || current === "pending" || current === "indeterminate") {
+        return 2000;
+      }
+      return false;
+    },
   });
 }

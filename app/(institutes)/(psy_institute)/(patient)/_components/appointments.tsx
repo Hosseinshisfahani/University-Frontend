@@ -17,6 +17,7 @@ import {
   useBookAppointment,
   useCancelAppointment,
   useConfirmAppointmentPayment,
+  usePayAppointmentGateway,
   useMyAppointments,
   useTherapistSlots,
 } from "@/modules/booking/hooks";
@@ -228,6 +229,7 @@ export function BookAppointmentClient() {
 
   const book = useBookAppointment();
   const confirm = useConfirmAppointmentPayment();
+  const gateway = usePayAppointmentGateway();
 
   async function holdSlot(slot: AppointmentSlot) {
     if (!sessionTypeId) {
@@ -257,14 +259,9 @@ export function BookAppointmentClient() {
       return;
     }
     try {
-      const key =
-        typeof crypto !== "undefined" && crypto.randomUUID
-          ? crypto.randomUUID()
-          : `appt-${pendingAppt.id}-${Date.now()}`;
       await confirm.mutateAsync({
         id: pendingAppt.id,
         paymentRef: "wallet",
-        idempotencyKey: key,
       });
       // Soft navigate — keep the in-memory auth session (hard reload was
       // bouncing patients to /login via PatientGuard before bootstrap finished).
@@ -426,23 +423,24 @@ export function BookAppointmentClient() {
           <p className="text-sm">
             موجودی کیف پول: <strong>{formatIrr(wallet?.balance ?? 0)}</strong>
           </p>
-          {Number(wallet?.balance ?? 0) < Number(pendingAppt.price_snapshot) ? (
-            <Link
-              href="/patient/wallet"
-              className="inline-block text-sm font-medium text-primary underline"
-            >
-              موجودی کافی نیست — شارژ کیف پول
-            </Link>
-          ) : (
+          <div className="flex flex-wrap gap-3">
             <button
               type="button"
               onClick={confirmPay}
               disabled={confirm.isPending}
               className="rounded-lg bg-primary px-5 py-3 text-sm font-medium text-[#332B1A] disabled:opacity-60"
             >
-              {confirm.isPending ? "در حال تأیید…" : "تأیید و کسر از کیف پول"}
+              {confirm.isPending ? "در حال تأیید…" : "پرداخت از کیف پول"}
             </button>
-          )}
+            <button
+              type="button"
+              onClick={() => gateway.mutate(pendingAppt.id)}
+              disabled={gateway.isPending}
+              className="rounded-lg border px-5 py-3 text-sm disabled:opacity-60"
+            >
+              پرداخت با کارت
+            </button>
+          </div>
         </section>
       ) : null}
 

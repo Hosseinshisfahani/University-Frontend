@@ -71,6 +71,9 @@ export type FinanceSummary = {
   shop_purchase_total: string;
   shop_purchase_count: number;
   net_appointment_revenue: string;
+  topups?: { total: string; count: number };
+  net?: string;
+  gateway_checkout?: Record<string, { total: string; count: number }>;
 };
 
 export type FinanceLedgerRow = {

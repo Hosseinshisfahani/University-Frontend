@@ -150,6 +150,16 @@ export default function FinanceOverviewClient() {
               value: formatIrr(summary.net_appointment_revenue),
               sub: "دریافت − بازپرداخت",
             },
+            {
+              label: "شارژ کیف پول",
+              value: formatIrr(summary.topups?.total ?? 0),
+              sub: "بدهی کیف پول، نه درآمد",
+            },
+            {
+              label: "خالص مرکز",
+              value: formatIrr(summary.net ?? 0),
+              sub: "درگاه و خرید از کیف پول − بازپرداخت",
+            },
           ].map((card) => (
             <div
               key={card.label}

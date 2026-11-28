@@ -77,11 +77,21 @@ export function useConfirmAppointmentPayment() {
   const { slug } = useInstitute();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (args: { id: number; paymentRef: string; idempotencyKey: string }) =>
-      bookingApi.confirm(slug, args.id, args.paymentRef, args.idempotencyKey),
+    mutationFn: (args: { id: number; paymentRef: string }) =>
+      bookingApi.confirm(slug, args.id, args.paymentRef),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: key(slug, "appointments") });
       qc.invalidateQueries({ queryKey: financeKeys.wallet });
+    },
+  });
+}
+
+export function usePayAppointmentGateway() {
+  const { slug } = useInstitute();
+  return useMutation({
+    mutationFn: (id: number) => bookingApi.gateway(slug, id),
+    onSuccess: (data) => {
+      window.location.href = data.redirect_url;
     },
   });
 }

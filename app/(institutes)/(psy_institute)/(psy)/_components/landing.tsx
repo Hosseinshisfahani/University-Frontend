@@ -22,7 +22,7 @@ export function PsyHero() {
       <div className="relative mx-auto grid min-h-[100svh] max-w-6xl items-center gap-12 px-4 py-28 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
         <div className="min-w-0">
           <p className="psy-fade-up title mt-7 max-w-2xl text-4xl font-extrabold tracking-tight text-[var(--psy-ink)] sm:text-5xl lg:text-6xl [animation-delay:60ms]">
-            مرکز مشاوره آیه
+            مرکز مشاوره شناخت
           </p>
           <p className="psy-fade-up mt-15 max-w-xl text-base leading-8 text-[var(--psy-muted)] sm:text-lg [animation-delay:180ms]">
             از رزرو جلسه تا آزمون‌های روان‌سنجی و پیگیری درمان،<br /> همه چیز در محیطی امن و یکپارچه
@@ -80,19 +80,22 @@ export function PsyHero() {
           </div>
         </div>
 
-        <div className="psy-fade-up order-first flex items-center justify-center lg:order-none lg:min-h-[520px] [animation-delay:180ms]">
+        <div className="psy-fade-up order-first flex flex-col items-center justify-center lg:order-none lg:min-h-[520px] [animation-delay:180ms]">
           <div className="psy-logo-lockup">
             <span className="psy-logo-glow psy-logo-glow-pink" aria-hidden />
             <span className="psy-logo-glow psy-logo-glow-aqua" aria-hidden />
             <Image
-              src="/psy/ayeh-mark.png"
-              alt="آیه؛ نشانی یک حال خوب"
-              width={357}
-              height={436}
+              src="/psy/shenakht-mark.png"
+              alt="لوگوی مرکز مشاوره شناخت"
+              width={1226}
+              height={1103}
               priority
-              className="relative z-10 h-auto w-full max-w-[240px] drop-shadow-[0_18px_28px_rgba(6,28,53,0.1)] lg:max-w-[320px]"
+              className="relative z-10 h-auto w-full max-w-[240px] drop-shadow-[0_18px_28px_rgba(6,28,53,0.1)] lg:max-w-[340px]"
             />
           </div>
+          <p className="title relative z-10 -mt-1 text-center text-lg font-bold tracking-tight text-[var(--psy-ink)] sm:text-2xl">
+            از کشف درون تا روشنای روان
+          </p>
         </div>
       </div>
     </section>
