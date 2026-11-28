@@ -5,6 +5,7 @@ import { FormEvent, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ApiError } from "@/lib/api/client";
 import { formatJalaliDateTime } from "@/lib/datetime/jalali";
+import { useWallet } from "@/features/finance/hooks";
 import { formatIrr } from "@/features/finance/types";
 import {
   orderStatusLabel,
