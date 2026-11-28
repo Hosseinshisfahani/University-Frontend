@@ -12,13 +12,16 @@ frontend/
     (public)/                      # university marketing (/, /think-tanks/[slug])
       _components/                 # university chrome + landing sections
     (auth)/                        # cookie-based JWT login/register
-    (institutes)/(psy_institute)/  # psychology institute (template for others)
+    (institutes)/(psy_institute)/  # psychology institute
       _shared/                     # api, types, hooks, tokens
       (psy|patient|therapist|admin)/_components/
+  modules/                         # shared content, shop, lms, forms, booking, reviews
+  templates/standard/              # standard institute shell and routes (/i/<slug>)
   components/                      # generic primitives (ThemeToggle, ThemeProvider)
   features/
     auth/                          # session store, login/logout hooks
     finance/                       # platform wallet/ledger helpers
+    tenancy/                       # institute context, guards, hrefs
     think-tanks/
     news/
   lib/

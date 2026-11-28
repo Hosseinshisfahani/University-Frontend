@@ -19,7 +19,7 @@ UI for each portal lives in that portal’s `_components/` as fat files. `page.t
 
 Shared module APIs are scoped by institute slug:
 
-- `/api/v1/institutes/<slug>/content/`
+- `/api/v1/institutes/<slug>/content/` and `/content/slides/`
 - `/api/v1/institutes/<slug>/forms/` and `/responses/`
 - `/api/v1/institutes/<slug>/shop/` and `/shop/admin/` for orders, refunds, and stats
 - `/api/v1/institutes/<slug>/lms/courses/`
@@ -41,8 +41,10 @@ Standard template URLs, under `/i/<slug>` (a custom domain rewrites onto the sam
 | `/courses`, `/courses/[slug]`, `/my-courses` | lms |
 | `/forms`, `/forms/[slug]` | forms |
 | `/book`, `/book/[providerId]`, `/appointments` | booking |
+| `/reviews` | reviews |
 | `/provider/agenda`, `/provider/leave`, `/provider/reviews` | booking, staff |
-| `/admin/content`, `/admin/shop`, `/admin/lms`, `/admin/forms`, `/admin/booking`, `/admin/reviews` | admin |
+| `/admin/content`, `/admin/shop`, `/admin/lms`, `/admin/forms` | admin |
+| `/admin/booking`, `/admin/booking/schedule`, `/admin/booking/leave`, `/admin/reviews` | admin |
 
 Next also rewrites `/api/*` to Django (`next.config.ts`). `/authentication` redirects to `/login`.
 
