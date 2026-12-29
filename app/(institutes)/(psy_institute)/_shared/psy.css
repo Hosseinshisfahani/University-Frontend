@@ -48,21 +48,6 @@ html.dark .psy-hero-wash {
   opacity: 0.85;
 }
 
-.psy-tile-pattern {
-  background-image:
-    linear-gradient(45deg, color-mix(in srgb, var(--psy-persian-blue) 18%, transparent) 25%, transparent 25%),
-    linear-gradient(-45deg, color-mix(in srgb, var(--psy-turquoise) 16%, transparent) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, color-mix(in srgb, var(--psy-gold) 18%, transparent) 75%),
-    linear-gradient(-45deg, transparent 75%, color-mix(in srgb, var(--psy-persian-blue) 14%, transparent) 75%);
-  background-position:
-    0 0,
-    0 14px,
-    14px -14px,
-    -14px 0;
-  background-size: 28px 28px;
-  mask-image: linear-gradient(to bottom, black, transparent);
-}
-
 .psy-section {
   background:
     radial-gradient(circle at 14% 18%, color-mix(in srgb, var(--psy-gold) 11%, transparent), transparent 26%),

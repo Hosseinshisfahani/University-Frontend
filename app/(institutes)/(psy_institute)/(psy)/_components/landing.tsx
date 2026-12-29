@@ -18,7 +18,6 @@ export function PsyHero() {
   return (
     <section className="psy-hero relative isolate min-h-[100svh] overflow-hidden border-b border-[var(--psy-line)]">
       <div className="psy-hero-wash pointer-events-none absolute inset-0" aria-hidden />
-      <div className="psy-tile-pattern pointer-events-none absolute inset-x-0 top-0 h-48 opacity-60" aria-hidden />
       <div className="relative mx-auto grid min-h-[100svh] max-w-6xl items-center gap-12 px-4 py-28 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
         <div className="min-w-0">
           <p className="psy-fade-up title mt-7 max-w-2xl text-4xl font-extrabold tracking-tight text-[var(--psy-ink)] sm:text-5xl lg:text-6xl [animation-delay:60ms]">
