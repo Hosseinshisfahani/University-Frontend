@@ -155,6 +155,7 @@ export function useLogin() {
 
 export function useRegister() {
   const setUser = useAuthStore((s) => s.setUser);
+  const setRegistrationGift = useAuthStore((s) => s.setRegistrationGift);
   const queryClient = useQueryClient();
   const router = useRouter();
 
@@ -164,6 +165,7 @@ export function useRegister() {
       queryClient.clear();
       const user = normalizeUser(data.user);
       setUser(user);
+      setRegistrationGift(data.registration_gift ?? null);
       queryClient.setQueryData(authKeys.me, user);
       redirectAfterAuth(router, user);
     },

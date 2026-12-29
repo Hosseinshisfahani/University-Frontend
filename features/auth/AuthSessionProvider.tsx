@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useAuthBootstrap } from "./hooks";
+import RegistrationGiftBanner from "./components/RegistrationGiftBanner";
 
 export default function AuthSessionProvider({
   children,
@@ -9,5 +10,10 @@ export default function AuthSessionProvider({
   children: ReactNode;
 }) {
   useAuthBootstrap();
-  return children;
+  return (
+    <>
+      {children}
+      <RegistrationGiftBanner />
+    </>
+  );
 }

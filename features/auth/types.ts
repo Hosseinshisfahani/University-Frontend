@@ -48,6 +48,17 @@ export type LoginResponse = {
   user: User;
 };
 
+export type RegistrationGift = {
+  campaign: string;
+  amount: string;
+  currency: "IRR";
+  message: string;
+};
+
+export type RegisterResponse = LoginResponse & {
+  registration_gift: RegistrationGift | null;
+};
+
 export const PSY_PATIENT_GROUP = "psy_patient";
 export const PSY_THERAPIST_GROUP = "psy_therapist";
 export const PSY_ADMIN_GROUP = "psy_admin";

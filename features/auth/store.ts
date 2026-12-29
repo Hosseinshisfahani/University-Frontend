@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { User } from "./types";
+import type { RegistrationGift, User } from "./types";
 
 /**
  * Non-sensitive session state only.
@@ -10,6 +10,8 @@ type AuthState = {
   user: User | null;
   isAuthenticated: boolean;
   isHydrated: boolean;
+  registrationGift: RegistrationGift | null;
+  setRegistrationGift: (gift: RegistrationGift | null) => void;
   setUser: (user: User | null) => void;
   setHydrated: (hydrated: boolean) => void;
   clearSession: () => void;
@@ -19,6 +21,8 @@ export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   isAuthenticated: false,
   isHydrated: false,
+  registrationGift: null,
+  setRegistrationGift: (registrationGift) => set({ registrationGift }),
   setUser: (user) =>
     set({
       user,
@@ -29,5 +33,6 @@ export const useAuthStore = create<AuthState>((set) => ({
     set({
       user: null,
       isAuthenticated: false,
+      registrationGift: null,
     }),
 }));

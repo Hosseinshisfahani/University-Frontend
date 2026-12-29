@@ -4,6 +4,7 @@ import type {
   LoginResponse,
   PasswordResetConfirm,
   RegisterCredentials,
+  RegisterResponse,
   User,
 } from "./types";
 
@@ -21,7 +22,7 @@ export const authApi = {
     return apiClient.post("/auth/login/", credentials, { skipRefresh: true });
   },
 
-  register(credentials: RegisterCredentials): Promise<LoginResponse> {
+  register(credentials: RegisterCredentials): Promise<RegisterResponse> {
     return apiClient.post("/auth/register/", credentials, { skipRefresh: true });
   },
 
