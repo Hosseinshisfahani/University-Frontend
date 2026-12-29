@@ -42,4 +42,11 @@ frontend/
 npm run dev
 npm run build
 npm run lint
+npm run check:registry
 ```
+
+`check:registry` validates the committed `module-registry.json` contract, rejects
+duplicate module identifiers and route prefixes, and checks that ready modules
+have a directory under `modules/`. It runs without a backend checkout. When the
+backend registry changes, update this snapshot from its `dump_module_registry`
+output and commit it together with the corresponding frontend modules.
